@@ -140,16 +140,3 @@ hr {
     filter: drop-shadow(0 15px 35px rgba(0, 0, 0, 0.6));
     animation: fadeInErro 0.6s ease;
 }
-
-/* botão mais profissional no dark */
-.erro404 button {
-    padding: 14px 28px;
-    border-radius: 999px;
-    border: none;
-    background: linear-gradient(135deg, #6c8cff, #5a6cff);
-    color: white;
-    font-weight: 600;
-    font-size: 15px;
-    cursor: pointer;
-    transition: all 0.25s ease;
-}
