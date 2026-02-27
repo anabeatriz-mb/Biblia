@@ -33,6 +33,19 @@ TEMAS = {
         "Filipenses 4:13",
         "Salmos 46:1",
         "Josué 1:9"
+    ],
+    "familia": [
+        "Josué 24:15",
+        "Provérbios 22:6",
+        "Salmos 127:1",
+        "Efésios 6:1"
+    ],
+
+    "salvacao": [
+        "João 3:16",
+        "Romanos 10:9",
+        "Efésios 2:8",
+        "Atos 4:12"
     ]
 }
 
