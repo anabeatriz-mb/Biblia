@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Palavra do Dia</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>Palavra do Dia</h1>
+        <p>Comece seu dia com esperança renovada!</p>
+    </header>
+
+    <!-- ========================= -->
+    <!-- MENSAGENS FLASH -->
+    <!-- ========================= -->
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <div>
+                {% for msg in messages %}
+                    <p>{{ msg }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    
+     <section>
+        <h2>Versículo do Dia</h2>
+
+        {% if versiculo_dia %}
+            <blockquote>
+                <p>{{ versiculo_dia.texto }}</p>
+                <footer><strong>{{ versiculo_dia.ref }}</strong></footer>
+            </blockquote>
+        {% else %}
+            <p>Não foi possível carregar o versículo de hoje.</p>
+        {% endif %}
+    </section>
+
+    <section>
+        <h2>Buscar por tema</h2>
+
+        <form method="POST" action="/tema">
+            <button type="submit" name="tema" value="amor">Amor</button>
+            <button type="submit" name="tema" value="fé">Fé</button>
+            <button type="submit" name="tema" value="esperança">Esperança</button>
+            <button type="submit" name="tema" value="força">Força</button>
+        </form>
+    </section>
+
+   
+    {% if resultado_tema %}
+    <section>
+        <h2>Versículo sobre {{ tema|capitalize }}</h2>
+
+        <blockquote>
+            <p>{{ resultado_tema.texto }}</p>
+            <footer><strong>{{ resultado_tema.ref }}</strong></footer>
+        </blockquote>
+    </section>
+    {% endif %}
+
+    <hr>
+
+    
+    <footer>
+        <p>• Projeto Bíblico </p>
+    </footer>
+
+</body>
+</html>
