@@ -40,6 +40,27 @@
     </section>
 
     <section>
+    <h2>Buscar versículo</h2>
+
+    <form action="/buscar" method="POST">
+        <input
+            type="text"
+            name="referencia"
+            placeholder="Ex: João 3:16"
+            required
+        >
+        <button type="submit">Buscar</button>
+    </form>
+
+    {% if resultado_busca %}
+        <blockquote>
+            "{{ resultado_busca.texto }}"
+            <footer>{{ resultado_busca.ref }}</footer>
+        </blockquote>
+    {% endif %}
+</section>
+
+    <section>
         <h2>Buscar por tema</h2>
 
         <form method="POST" action="/tema">

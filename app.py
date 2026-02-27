@@ -114,6 +114,41 @@ def buscar_tema():
 
     return redirect('/')
 
+@app.route('/buscar', methods=['POST'])
+def buscar_referencia():
+    referencia = request.form.get("referencia")
+
+    if not referencia:
+        flash("Digite uma referência bíblica.")
+        return redirect('/')
+
+    try:
+        url = f"https://bible-api.com/{referencia}?translation=almeida"
+        resposta = requests.get(url)
+
+        if resposta.status_code == 200:
+            dados = resposta.json()
+
+            resultado = {
+                "texto": dados["text"],
+                "ref": dados["reference"]
+            }
+
+            versiculo_dia = get_versiculo_do_dia()
+
+            return render_template(
+                "index.html",
+                resultado_busca=resultado,
+                versiculo_dia=versiculo_dia
+            )
+        else:
+            flash("Referência não encontrada.")
+            return redirect('/')
+
+    except Exception:
+        flash("Erro ao buscar referência.")
+        return redirect('/')
+
 # ERRO 404- página não encontrada
 @app.errorhandler(404)
 def pagina_nao_encontrada(erro):
